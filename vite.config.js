@@ -7,7 +7,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      // This tells Vite that "@" means the "src" folder
       "@": path.resolve(__dirname, "./src"),
     },
   },
