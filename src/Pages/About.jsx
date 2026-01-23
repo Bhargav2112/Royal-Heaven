@@ -17,7 +17,7 @@ import {
   Mail,
 } from "lucide-react";
 
-import SectionTitle from "@/Components/SectionTitle";
+import SectionTitle from "@/components/SectionTitle";
 
 const timeline = [
   {

@@ -11,15 +11,15 @@ import {
   X,
   ChevronDown,
 } from "lucide-react";
-import { Button } from "@/Components/ui/button";
-import { Input } from "@/Components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/Components/ui/select";
+} from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import {
   Sheet,
@@ -27,11 +27,11 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/Components/ui/sheet";
+} from "@/components/ui/sheet";
 
-import PropertyCard from "@/Components/PropertyCard";
-import SectionTitle from "@/Components/SectionTitle";
-import Loader from "@/Components/Loader";
+import PropertyCard from "@/components/PropertyCard";
+import SectionTitle from "@/components/SectionTitle";
+import Loader from "@/components/Loader";
 
 const propertyTypes = ["mansion", "villa", "penthouse", "estate", "palace"];
 const locations = [
