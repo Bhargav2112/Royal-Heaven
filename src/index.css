@@ -19,15 +19,31 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   scroll-padding-top: 88px;
+  color-scheme: light;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
 }
 
 * { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; }
-img { display: block; max-width: 100%; }
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+#root { min-height: 100vh; }
+img, video, canvas, svg { max-width: 100%; }
+img, video { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
 :focus-visible { outline: 2px solid #d4af37; outline-offset: 4px; }
 ::selection { background: #d4af37; color: #0b1c2d; }
 
@@ -35,11 +51,40 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::-webkit-scrollbar-track { background: #f9f6f1; }
 ::-webkit-scrollbar-thumb { background: #b89538; border: 2px solid #f9f6f1; border-radius: 999px; }
 
+/* Resilient layout defaults: flex/grid children may shrink instead of forcing page overflow. */
+main, section, article, aside, header, footer, nav, form { min-width: 0; }
+h1, h2, h3, h4, p, a, button, label { overflow-wrap: anywhere; }
+input, textarea, select { min-width: 0; max-width: 100%; }
+button, a[role="button"], input[type="button"], input[type="submit"] { min-height: 44px; }
+section { scroll-margin-top: 6rem; }
+
+@media (min-width: 1536px) {
+  :root { --page-gutter: max(3rem, calc((100vw - 1440px) / 2)); }
+}
+@media (max-width: 1023px) {
+  :root { scroll-padding-top: 76px; }
+}
+@media (max-width: 767px) {
+  :root { scroll-padding-top: 68px; }
+  body { font-size: 15px; }
+  section { scroll-margin-top: 5rem; }
+  button, a[role="button"], input[type="button"], input[type="submit"] { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  ::-webkit-scrollbar { width: 4px; }
+}
+@media (max-width: 360px) {
+  :root { --page-gutter: .875rem; }
+}
+@media (hover: none) {
+  .hover\:scale-105:hover { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
   }
 }
