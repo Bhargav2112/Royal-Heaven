@@ -61,7 +61,7 @@ export default function PropertyDetailsPage() {
 
   const queryClient = useQueryClient();
 
-  const { data: property, isLoading } = useQuery({
+  const { data: property, isLoading, isError } = useQuery({
     queryKey: ["property", propertyId],
     queryFn: async () => {
       const properties = await base44.entities.Property.filter({
@@ -74,10 +74,8 @@ export default function PropertyDetailsPage() {
 
   const createInquiry = useMutation({
     mutationFn: (data) => base44.entities.Inquiry.create(data),
-    onSuccess: () => {
-      toast.success(
-        "Inquiry submitted successfully! We will contact you soon.",
-      );
+    onSuccess: (result) => {
+      toast.success(result?.status === "demo-only" ? "Demo request validated. Live enquiry delivery still needs a backend." : "Inquiry submitted successfully! We will contact you soon.");
       setFormData({
         name: "",
         email: "",
@@ -91,14 +89,13 @@ export default function PropertyDetailsPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    await createInquiry.mutateAsync({
-      ...formData,
-      property_id: propertyId,
-      inquiry_type: "property",
-    });
-
-    setIsSubmitting(false);
+    try {
+      await createInquiry.mutateAsync({ ...formData, property_id: propertyId, inquiry_type: "property" });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not submit your request. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const formatPrice = (price) => {
@@ -119,6 +116,8 @@ export default function PropertyDetailsPage() {
   if (isLoading) {
     return <Loader />;
   }
+
+  if (isError) return <div role="alert" className="min-h-[50vh] grid place-items-center text-center text-[#0b1c2d]">We could not load this property. Please try again.</div>;
 
   if (!property) {
     return (
@@ -319,6 +318,7 @@ export default function PropertyDetailsPage() {
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
+                  title={`Map showing ${property.location || "property"}`}
                   allowFullScreen
                   loading="lazy"
                 />
@@ -420,6 +420,7 @@ export default function PropertyDetailsPage() {
                     rows={3}
                   />
 
+                  {createInquiry.isError && <p role="alert" className="text-sm text-red-600">Your request was not sent. Please try again.</p>}
                   <Button
                     type="submit"
                     disabled={isSubmitting}
