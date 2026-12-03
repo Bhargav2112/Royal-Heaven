@@ -11,7 +11,7 @@ export default function Layout({ children }) {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "instant" }); }, [location.pathname, reduceMotion]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [location.pathname, reduceMotion]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsLoading(false), 650);
