@@ -18,7 +18,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
-  useEffect(() => setOpen(false), [location.pathname]);
 
   return (
     <>
@@ -47,7 +46,7 @@ export default function Navbar() {
           <button type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(v => !v)} className="lg:hidden p-2 text-white border border-white/15 rounded-full">{open ? <X/> : <Menu/>}</button>
         </nav>
         <AnimatePresence>
-          {open && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden overflow-hidden bg-[#0b1c2d] border-t border-white/10"><div className="px-6 py-5 space-y-1">{links.map(name => <Link key={name} to={createPageUrl(name)} className="block py-3 text-white/80 hover:text-[#d4af37] border-b border-white/5">{name}</Link>)}<Link to="/contact" className="mt-4 block text-center py-3 bg-[#d4af37] text-[#0b1c2d] uppercase text-xs tracking-widest font-semibold">Arrange a Visit</Link></div></motion.div>}
+          {open && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden overflow-hidden bg-[#0b1c2d] border-t border-white/10"><div className="px-6 py-5 space-y-1">{links.map(name => <Link key={name} to={createPageUrl(name)} onClick={() => setOpen(false)} className="block py-3 text-white/80 hover:text-[#d4af37] border-b border-white/5">{name}</Link>)}<Link to="/contact" onClick={() => setOpen(false)} className="mt-4 block text-center py-3 bg-[#d4af37] text-[#0b1c2d] uppercase text-xs tracking-widest font-semibold">Arrange a Visit</Link></div></motion.div>}
         </AnimatePresence>
       </motion.header>
     </>
