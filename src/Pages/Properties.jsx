@@ -140,7 +140,7 @@ export default function PropertiesPage() {
     setSearchTerm("");
   };
 
-  const FiltersContent = () => (
+  const renderFiltersContent = () => (
     <div className="space-y-6">
       {/* Property Type */}
       <div>
@@ -344,7 +344,7 @@ export default function PropertiesPage() {
                   <SheetTitle>Filter Properties</SheetTitle>
                 </SheetHeader>
                 <div className="mt-6">
-                  <FiltersContent />
+                  {renderFiltersContent()}
                 </div>
               </SheetContent>
             </Sheet>
