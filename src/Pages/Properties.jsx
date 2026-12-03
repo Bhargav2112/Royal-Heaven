@@ -54,8 +54,8 @@ export default function PropertiesPage() {
   });
   const [sortBy, setSortBy] = useState("newest");
 
-  const { data: properties = [], isLoading } = useQuery({
-    queryKey: ["properties"],
+  const { data: properties = [], isLoading, isError, error } = useQuery({
+    queryKey: ["properties", "catalog"],
     queryFn: () => base44.entities.Property.list("-created_date", 50),
   });
 
@@ -123,8 +123,11 @@ export default function PropertiesPage() {
   }, [properties, searchTerm, filters, sortBy]);
 
   const formatPrice = (price) => {
-    if (price >= 1000000) return `$${(price / 1000000).toFixed(0)}M`;
-    return `$${(price / 1000).toFixed(0)}K`;
+    const amount = Number(price);
+    if (!Number.isFinite(amount)) return "Price on request";
+    if (amount >= 1000000) return `${(amount / 1000000).toFixed(amount % 1000000 === 0 ? 0 : 1)}M`;
+    if (amount >= 1000) return `${(amount / 1000).toFixed(0)}K`;
+    return `${amount.toLocaleString("en-US")}`;
   };
 
   const resetFilters = () => {
@@ -137,7 +140,7 @@ export default function PropertiesPage() {
     setSearchTerm("");
   };
 
-  const FiltersContent = () => (
+  const renderFiltersContent = () => (
     <div className="space-y-6">
       {/* Property Type */}
       <div>
@@ -341,20 +344,20 @@ export default function PropertiesPage() {
                   <SheetTitle>Filter Properties</SheetTitle>
                 </SheetHeader>
                 <div className="mt-6">
-                  <FiltersContent />
+                  {renderFiltersContent()}
                 </div>
               </SheetContent>
             </Sheet>
 
             {/* View Toggle */}
             <div className="hidden lg:flex items-center gap-2 border rounded-lg p-1">
-              <button
+              <button aria-label="Grid view" aria-pressed={viewMode === "grid"}
                 onClick={() => setViewMode("grid")}
                 className={`p-2 rounded ${viewMode === "grid" ? "bg-[#0b1c2d] text-white" : "text-gray-500"}`}
               >
                 <Grid3X3 className="w-5 h-5" />
               </button>
-              <button
+              <button aria-label="List view" aria-pressed={viewMode === "list"}
                 onClick={() => setViewMode("list")}
                 className={`p-2 rounded ${viewMode === "list" ? "bg-[#0b1c2d] text-white" : "text-gray-500"}`}
               >
@@ -425,6 +428,11 @@ export default function PropertiesPage() {
         {/* Properties Grid/List */}
         {isLoading ? (
           <Loader fullScreen={false} />
+        ) : isError ? (
+          <div role="alert" className="rounded-2xl border border-red-200 bg-white p-10 text-center">
+            <h3 className="font-serif text-2xl text-[#0b1c2d] mb-2">Listings could not be loaded</h3>
+            <p className="text-gray-600">{error instanceof Error ? error.message : "Please try again shortly."}</p>
+          </div>
         ) : filteredProperties.length > 0 ? (
           <div
             className={

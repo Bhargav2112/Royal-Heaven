@@ -52,7 +52,7 @@ const services = [
 ];
 
 export default function HomePage() {
-  const { data: properties = [], isLoading: loadingProperties } = useQuery({
+  const { data: properties = [], isLoading: loadingProperties, isError: propertiesError } = useQuery({
     queryKey: ["properties", "featured"],
     queryFn: () =>
       base44.entities.Property.filter({ featured: true }, "-created_date", 6),
@@ -63,7 +63,7 @@ export default function HomePage() {
     queryFn: () => base44.entities.Property.list("-created_date", 6),
   });
 
-  const { data: testimonials = [], isLoading: loadingTestimonials } = useQuery({
+  const { data: testimonials = [], isLoading: loadingTestimonials, isError: testimonialsError } = useQuery({
     queryKey: ["testimonials"],
     queryFn: () => base44.entities.Testimonial.list("-created_date", 6),
   });
@@ -91,6 +91,8 @@ export default function HomePage() {
 
           {loadingProperties ? (
             <Loader fullScreen={false} />
+          ) : propertiesError ? (
+            <p role="alert" className="py-12 text-center text-gray-600">Property listings are temporarily unavailable. Please try again shortly.</p>
           ) : displayProperties.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayProperties.slice(0, 6).map((property, idx) => (
@@ -288,6 +290,8 @@ export default function HomePage() {
 
           {loadingTestimonials ? (
             <Loader fullScreen={false} />
+          ) : testimonialsError ? (
+            <p role="alert" className="py-10 text-center text-white/60">Client stories are temporarily unavailable.</p>
           ) : testimonials.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {testimonials.slice(0, 3).map((testimonial) => (

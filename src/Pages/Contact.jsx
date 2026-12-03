@@ -65,18 +65,29 @@ export default function ContactPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const createInquiry = useMutation({
     mutationFn: (data) => base44.entities.Inquiry.create(data),
-    onSuccess: () => {
+    onSuccess: (result) => {
       setSubmitted(true);
-      toast.success("Message sent successfully!");
+      setSubmitError("");
+      toast.success(result?.status === "demo-only" ? "Demo form checked. Connect a live backend before launch." : "Message sent successfully!");
+    },
+    onError: (error) => {
+      setSubmitError(error instanceof Error ? error.message : "Unable to send your message. Please try again.");
+      toast.error("Your message could not be sent.");
     },
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await createInquiry.mutateAsync(formData);
+    setSubmitError("");
+    try {
+      await createInquiry.mutateAsync(formData);
+    } catch {
+      // The mutation handler displays a user-friendly error.
+    }
   };
 
   const handleChange = (e) => {
@@ -201,7 +212,7 @@ export default function ContactPage() {
                   </Button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" aria-label="Contact enquiry form">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="text-sm font-medium text-gray-700 mb-2 block">
@@ -291,6 +302,7 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {submitError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{submitError}</p>}
                   <Button
                     type="submit"
                     disabled={createInquiry.isPending}
@@ -320,6 +332,7 @@ export default function ContactPage() {
               <div className="rounded-2xl overflow-hidden shadow-xl h-80">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.0766508088766!2d-118.40066768429055!3d34.07362858060152!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA%2090210!5e0!3m2!1sen!2sus!4v1635959562000"
+                  title="Map showing the Royal Haven office area"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

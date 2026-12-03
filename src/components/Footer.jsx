@@ -45,14 +45,14 @@ export default function Footer() {
             </p>
             <div className="flex gap-4">
               {[Facebook, Instagram, Twitter, Linkedin].map((Icon, idx) => (
-                <motion.a
+                <motion.span
                   key={idx}
-                  href="#"
+                  
                   whileHover={{ y: -3, scale: 1.1 }}
                   className="w-10 h-10 rounded-full bg-white/5 border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37] hover:border-[#d4af37] transition-all duration-300 group"
                 >
                   <Icon className="w-4 h-4 text-[#d4af37] group-hover:text-[#0b1c2d]" />
-                </motion.a>
+                </motion.span>
               ))}
             </div>
           </div>
@@ -169,18 +169,8 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40">
-          <p>© 2024 Royal Haven. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-[#d4af37] transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-[#d4af37] transition-colors">
-              Terms of Service
-            </a>
-            <a href="#" className="hover:text-[#d4af37] transition-colors">
-              Cookie Policy
-            </a>
-          </div>
+          <p>© 2026 Royal Haven. All rights reserved.</p>
+          <p className="text-center">Privacy, terms and cookie information available on request.</p>
         </div>
       </div>
     </footer>
